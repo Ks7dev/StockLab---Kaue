@@ -11,6 +11,7 @@ A versão **1.5.2** acrescenta a confirmação antes de excluir produtos e uma b
 3. **Rótulo de versão 1.5.2** na tela inicial e na aba *Sobre o sistema*.
 
 Detalhes, roteiros de teste e itens pendentes: [doc/MELHORIAS.md](doc/MELHORIAS.md).
+Histórico completo de versões: [CHANGELOG.md](CHANGELOG.md).
 
 ![Diagrama de casos de uso do StockLab](doc/diagramas/casos-de-uso.png)
 

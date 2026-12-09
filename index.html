@@ -34,7 +34,7 @@
         <button class="button ghost session-logout" type="button" data-logout>Sair</button>
         </nav></header>
       <main class="main">
-        <section class="hero"><div><div class="eyebrow">SISTEMA DE GESTÃO · VERSÃO 1.5</div><h1 id="page-title">Visão geral do estoque</h1><p id="page-description">Acompanhe os produtos, o saldo disponível e as últimas movimentações.</p></div><div class="hero-actions"><button class="button ghost" id="reset-btn" title="Voltar aos dados iniciais">↻ Restaurar dados</button><button class="button primary" id="add-btn">＋ Novo produto</button></div></section>
+        <section class="hero"><div><div class="eyebrow">SISTEMA DE GESTÃO · VERSÃO 1.5.2</div><h1 id="page-title">Visão geral do estoque</h1><p id="page-description">Acompanhe os produtos, o saldo disponível e as últimas movimentações.</p></div><div class="hero-actions"><button class="button ghost" id="reset-btn" title="Voltar aos dados iniciais">↻ Restaurar dados</button><button class="button primary" id="add-btn">＋ Novo produto</button></div></section>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
         <section class="tab-content" id="tab-inicio">
           <div class="stat-grid">
@@ -73,7 +73,7 @@
           <div class="table-footer"><span id="table-summary"></span><span>StockLab • catálogo local</span></div></div>
         </section>
         <section class="tab-content hidden" id="tab-movimentacoes"><div class="panel"><div class="panel-head"><div><h2>Histórico de movimentações</h2><p>Entradas e saídas registradas na aplicação.</p></div><button class="button primary compact" id="move-btn">＋ Registrar movimentação</button></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Operação</th><th>Quantidade</th><th>Responsável</th><th>Observação</th></tr></thead><tbody id="movement-table"></tbody></table></div></div></section>
-        <section class="tab-content hidden" id="tab-sobre"><div class="panel info-panel"><div class="label-overline">SOBRE O STOCKLAB</div><h2>Uma solução simples para pequenos estoques</h2><p>O StockLab é um sistema fictício de controle de produtos para um comércio de bairro. Esta versão foi disponibilizada à equipe que assumirá a continuidade do projeto.</p><div class="info-grid"><div><b>Versão</b><span>1.5 (demonstração)</span></div><div><b>Armazenamento</b><span>Local neste navegador</span></div><div><b>Público</b><span>Operadores e gestores</span></div><div><b>Manutenção</b><span>Nova equipe de projeto</span></div></div><h3>Solicitação da empresa</h3><p>A empresa deseja melhorar a confiabilidade das informações, reduzir dificuldades operacionais e planejar a próxima versão. A equipe precisa conhecer o produto antes de propor alterações.</p><div class="note">Esta aplicação é um cenário de aprendizagem. Nenhum dado é enviado para servidores externos.</div></div></section>
+        <section class="tab-content hidden" id="tab-sobre"><div class="panel info-panel"><div class="label-overline">SOBRE O STOCKLAB</div><h2>Uma solução simples para pequenos estoques</h2><p>O StockLab é um sistema fictício de controle de produtos para um comércio de bairro. Esta versão foi disponibilizada à equipe que assumirá a continuidade do projeto.</p><div class="info-grid"><div><b>Versão</b><span>1.5.2 (demonstração)</span></div><div><b>Armazenamento</b><span>Local neste navegador</span></div><div><b>Público</b><span>Operadores e gestores</span></div><div><b>Manutenção</b><span>Nova equipe de projeto</span></div></div><h3>Solicitação da empresa</h3><p>A empresa deseja melhorar a confiabilidade das informações, reduzir dificuldades operacionais e planejar a próxima versão. A equipe precisa conhecer o produto antes de propor alterações.</p><div class="note">Esta aplicação é um cenário de aprendizagem. Nenhum dado é enviado para servidores externos.</div></div></section>
         <footer>StockLab © 2026 · Software fictício para atividade educacional</footer>
       </main>
     </div>
@@ -81,6 +81,23 @@
   <dialog id="product-dialog" class="dialog" aria-labelledby="product-dialog-title"><form id="product-form" method="dialog" class="dialog-inner"><div class="dialog-top"><div><span class="label-overline">CATÁLOGO</span><h2 id="product-dialog-title">Novo produto</h2></div><button type="button" class="close-btn" data-close="product-dialog" aria-label="Fechar">✕</button></div><input type="hidden" id="product-id"><div class="form-grid"><label class="full">Nome do produto<input id="input-name" required maxlength="70" placeholder="Ex.: Mouse sem fio"></label><label>Código (SKU)<input id="input-sku" required maxlength="20" placeholder="Ex.: ACE-015" aria-describedby="sku-error">
       <span id="sku-error" class="field-error" role="alert" hidden>Este código já está em uso. Informe outro código.</span></label><label>Categoria<select id="input-category"><option>Informática</option><option>Escritório</option><option>Acessórios</option></select></label><label>Preço unitário (R$)<input id="input-price" type="number" step="0.01" min="0" required></label><label>Quantidade<input id="input-stock" type="number" step="1" min="0" required></label>
     <label>Estoque mínimo<input id="input-minimum-stock" type="number" step="1" min="0" required></label></div><div class="dialog-actions"><button type="button" class="button ghost" data-close="product-dialog">Cancelar</button><button type="submit" class="button primary">Salvar produto</button></div></form></dialog>
+  <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-desc">
+    <form id="delete-form" method="dialog" class="dialog-inner">
+      <div class="dialog-top">
+        <div><span class="label-overline">CATÁLOGO</span><h2 id="delete-dialog-title">Excluir produto?</h2></div>
+        <button type="button" class="close-btn" data-close="delete-dialog" aria-label="Fechar">✕</button>
+      </div>
+      <input type="hidden" id="delete-product-id">
+      <div id="delete-dialog-desc" class="delete-summary">
+        <p>Você está prestes a excluir <strong id="delete-product-name"></strong> (SKU <strong id="delete-product-sku"></strong>). Esta ação não pode ser desfeita.</p>
+        <p id="delete-product-history" class="delete-history"></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button ghost" data-close="delete-dialog" autofocus>Cancelar</button>
+        <button type="submit" class="button danger">Excluir produto</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="movement-dialog" class="dialog" aria-labelledby="movement-dialog-title"><form id="movement-form" method="dialog" class="dialog-inner"><div class="dialog-top"><div><span class="label-overline">OPERAÇÃO</span><h2 id="movement-dialog-title">Nova movimentação</h2></div><button type="button" class="close-btn" data-close="movement-dialog" aria-label="Fechar">✕</button></div><div class="form-grid"><label class="full">Produto<select id="move-product" required></select></label><label>Tipo de operação<select id="move-type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label><label>Quantidade<input id="move-quantity" type="number" min="1" step="1" required value="1"></label><label class="full">Responsável (nome ou perfil)<input id="move-responsible" maxlength="60" required></label>
     <label class="full">Observação<input id="move-note" maxlength="80" placeholder="Ex.: Reposição do fornecedor"></label></div><div class="dialog-actions"><button type="button" class="button ghost" data-close="movement-dialog">Cancelar</button><button type="submit" class="button primary">Registrar movimentação</button></div></form></dialog>
   <dialog id="order-dialog" class="dialog" aria-labelledby="order-dialog-title">

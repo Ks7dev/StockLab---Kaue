@@ -1,4 +1,27 @@
-STOCKLAB 1.5.1 | DEMONSTRAÇÃO PARA PROJETOS DE SOFTWARE
+STOCKLAB 1.5.2 | DEMONSTRAÇÃO PARA PROJETOS DE SOFTWARE
+
+NOVIDADES DA VERSÃO 1.5.2
+1. Confirmação antes de excluir produto. Ao clicar em Excluir no catálogo,
+   abre uma janela com o nome e o SKU do produto, o aviso de que a ação não
+   pode ser desfeita e a quantidade de movimentações (o histórico é mantido).
+   Os botões são Cancelar (foco inicial; Esc também cancela) e Excluir
+   produto. Após confirmar, aparece "Produto <nome> excluído."
+2. Busca sem diferenciar maiúsculas e acentos. "mouse" e "MOUSE" encontram
+   "Mouse sem fio Pro", "ace-202" encontra ACE-202 e "cafe" encontra "Café".
+   A exportação CSV respeita o mesmo filtro.
+3. O rótulo de versão agora mostra 1.5.2 na tela e na aba Sobre o sistema.
+
+Como testar manualmente
+- Exclusão: abra o catálogo e clique em Excluir em um produto. Confira o
+  nome, o SKU e a contagem de movimentações. Clique em Cancelar (e depois
+  repita com Esc): o produto deve continuar na lista. Repita e clique em
+  Excluir produto: o produto some, aparece o aviso e as movimentações
+  continuam na aba de movimentações.
+- Busca: digite mouse, MOUSE e ace-202 no campo de busca e confira que o
+  Mouse sem fio Pro aparece. Para testar acentos, renomeie um produto para
+  "Café especial" e busque por cafe. Com a busca preenchida, use Exportar
+  CSV e confira que o arquivo traz apenas os produtos filtrados.
+- Mais detalhes e o diagrama de casos de uso: doc/MELHORIAS.md.
 
 COMO ABRIR NO VS CODE
 1. Abra a pasta do repositório e selecione Terminal > Novo Terminal.

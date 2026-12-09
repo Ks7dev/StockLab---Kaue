@@ -19,3 +19,4 @@ td.minimum-stock.zero{color:#9f3531}
   .price-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px 16px}
   .price-filters label:last-of-type{grid-column:1/-1}
 }
+.button.danger{color:#fff;background:var(--red)}.button.danger:hover{background:#a63c35}.delete-summary p{margin:0 0 12px;color:#525e72;line-height:1.6;font-size:13px}.delete-summary strong{color:var(--text)}.delete-history{border-left:3px solid #857cec;background:#f6f4ff;padding:10px 14px;color:#6d65a0;font-size:12px}

@@ -1,0 +1,62 @@
+@startuml casos-de-uso
+title StockLab 1.5.2 - Diagrama de casos de uso
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #EEF4FF
+  BorderColor #3B5BDB
+}
+skinparam usecase<<1.5.2>> {
+  BackgroundColor #FFF3BF
+  BorderColor #E67700
+}
+
+actor Cliente
+actor "Funcionário" as Funcionario
+actor "Administrador" as Administrador
+
+Administrador --|> Funcionario
+
+rectangle "StockLab" {
+  usecase "Entrar no sistema" as UC1
+  usecase "Gerenciar Minha conta\n(alterar nome/foto, trocar senha)" as UC2
+  usecase "Consultar painel" as UC3
+  usecase "Buscar produtos\n(ignora maiúsculas e acentos)" as UC4 <<1.5.2>>
+  usecase "Filtrar por categoria/preço" as UC5
+  usecase "Cadastrar/editar produto" as UC6
+  usecase "Excluir produto" as UC7 <<1.5.2>>
+  usecase "Confirmar exclusão" as UC8 <<1.5.2>>
+  usecase "Registrar movimentação" as UC9
+  usecase "Gerenciar pedidos" as UC10
+  usecase "Exportar CSV" as UC11
+  usecase "Listar contas" as UC12
+}
+
+Cliente --> UC1
+Cliente --> UC2
+Funcionario --> UC1
+Funcionario --> UC2
+Funcionario --> UC3
+Funcionario --> UC4
+Funcionario --> UC5
+Funcionario --> UC6
+Funcionario --> UC7
+Funcionario --> UC9
+Funcionario --> UC10
+Funcionario --> UC11
+Administrador --> UC12
+
+UC7 ..> UC8 : <<include>>
+
+note right of UC8
+  Novo na versão 1.5.2:
+  diálogo com nome, SKU e
+  quantidade de movimentações.
+end note
+
+legend right
+  Amarelo = novo ou alterado na versão 1.5.2
+  O Administrador herda tudo do Funcionário.
+endlegend
+@enduml

@@ -1,4 +1,4 @@
-/* StockLab v1.5 - cenário fictício para continuidade de projeto. */
+/* StockLab v1.5.2 - cenário fictício para continuidade de projeto. */
 (() => {
   'use strict';
   if (location.protocol === 'file:') return;
@@ -48,6 +48,8 @@
   const minimumStockOf = product => product.minimumStock ?? defaultMinimumStock;
   const needsRestocking = product => product.stock === 0 || product.stock < minimumStockOf(product);
   const normalizeSku = sku => sku.trim().toUpperCase();
+  // Busca sem diferenciar maiúsculas, minúsculas e acentos (ex.: "cafe" encontra "Café").
+  const normalizeSearch = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
   function stockStatus(product) {
     if (product.stock === 0) return ['Sem estoque', 'zero'];
     if (needsRestocking(product)) return ['Estoque baixo', 'low'];
@@ -78,7 +80,7 @@
     renderOrders();
   }
   function filtered() {
-    const query = $('search-input').value.trim();
+    const query = normalizeSearch($('search-input').value);
     const category = $('category-filter').value;
     const minInput = $('price-min');
     const maxInput = $('price-max');
@@ -94,7 +96,7 @@
 
     const products = data.products.filter(product =>
       (!category || product.category === category) &&
-      (!query || product.name.includes(query) || product.sku.includes(query)) &&
+      (!query || normalizeSearch(product.name).includes(query) || normalizeSearch(product.sku).includes(query)) &&
       product.price >= min && product.price <= max
     );
     const sort = $('price-sort').value;
@@ -198,7 +200,29 @@
     $('product-dialog').close();
     notify(id ? 'Produto atualizado.' : 'Produto cadastrado.');
   }
-  function removeProduct(id){data.products=data.products.filter(p=>p.id!==id);persist();render();notify('Produto excluído.');}
+  function confirmRemoveProduct(id) {
+    const product = data.products.find(p => p.id === id);
+    if (!product) return;
+    const history = data.movements.filter(movement => movement.product === product.name).length;
+    $('delete-product-id').value = product.id;
+    $('delete-product-name').textContent = product.name;
+    $('delete-product-sku').textContent = product.sku;
+    $('delete-product-history').textContent = history
+      ? `Este produto tem ${number(history)} ${history === 1 ? 'movimentação registrada' : 'movimentações registradas'}. O histórico será mantido.`
+      : 'Este produto não tem movimentações registradas.';
+    $('delete-dialog').showModal();
+  }
+  function removeProduct(event) {
+    event.preventDefault();
+    const id = Number($('delete-product-id').value);
+    const product = data.products.find(p => p.id === id);
+    $('delete-dialog').close();
+    if (!product) return;
+    data.products = data.products.filter(p => p.id !== id);
+    persist();
+    render();
+    notify(`Produto ${product.name} excluído.`);
+  }
   function openMovement(){if(!data.products.length){notify('Cadastre um produto antes de movimentar.');return;}$('movement-form').reset();$('move-product').innerHTML=data.products.map(p=>`<option value="${p.id}">${escape(p.name)} · ${escape(p.sku)}</option>`).join('');$('movement-dialog').showModal();}
   function saveMovement(event) {
     event.preventDefault();
@@ -293,9 +317,9 @@
   document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
   document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.openTab)));
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
-  $('add-btn').addEventListener('click',()=>openProduct());$('product-form').addEventListener('submit',saveProduct);
+  $('add-btn').addEventListener('click',()=>openProduct());$('delete-form').addEventListener('submit',removeProduct);$('product-form').addEventListener('submit',saveProduct);
   $('input-sku').addEventListener('input', clearSkuError);
-  $('product-table').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),remove=e.target.closest('[data-remove]');if(edit)openProduct(Number(edit.dataset.edit));if(remove)removeProduct(Number(remove.dataset.remove));});
+  $('product-table').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),remove=e.target.closest('[data-remove]');if(edit)openProduct(Number(edit.dataset.edit));if(remove)confirmRemoveProduct(Number(remove.dataset.remove));});
   for (const id of ['search-input', 'category-filter', 'price-min', 'price-max', 'price-sort']) {
     $(id).addEventListener('input', renderProducts);
   }

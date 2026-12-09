@@ -10,6 +10,7 @@ NOVIDADES DA VERSÃO 1.5.2
    "Mouse sem fio Pro", "ace-202" encontra ACE-202 e "cafe" encontra "Café".
    A exportação CSV respeita o mesmo filtro.
 3. O rótulo de versão agora mostra 1.5.2 na tela e na aba Sobre o sistema.
+4. Visão geral do projeto, instalação e manual de uso: veja o README.md.
 
 Como testar manualmente
 - Exclusão: abra o catálogo e clique em Excluir em um produto. Confira o
